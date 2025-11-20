@@ -1,0 +1,130 @@
+graph TB
+    %% Main Entry Points
+    CLI[CLI Interface<br/>metagpt command]
+    API[Python API<br/>generate_repo()]
+    WEB[Web Interface<br/>HuggingFace Space]
+
+    %% Core Orchestration Layer
+    subgraph "Core Orchestration"
+        TEAM[Team<br/>Main coordination unit]
+        ENV[Environment<br/>Communication hub<br/>MGXEnv/SoftwareEnv]
+        CONTEXT[Context<br/>Global state management]
+        CONFIG[Configuration<br/>System settings]
+    end
+
+    %% Role Layer
+    subgraph "Agent Roles (Multi-Agent System)"
+        TL[TeamLeader<br/>Mike<br/>Workflow coordinator]
+        PM[ProductManager<br/>Requirements & planning]
+        ARCH[Architect<br/>System design & APIs]
+        ENG[Engineer<br/>Code implementation]
+        DA[DataAnalyst<br/>Data analysis & visualization]
+        SWE[SWE Agent<br/>Code review & debugging]
+        QA[QA Engineer<br/>Testing & quality assurance]
+    end
+
+    %% Action Layer
+    subgraph "Actions (Role Capabilities)"
+        PRD[Product Actions<br/>Write PRD, Requirements]
+        DESIGN[Design Actions<br/>API Design, Architecture]
+        CODE[Code Actions<br/>Write Code, Debug, Review]
+        TEST[Test Actions<br/>Write Tests, Run Tests]
+        DOC[Documentation Actions<br/>Write Docs, Tutorials]
+        SEARCH[Search Actions<br/>Web Search, QA]
+    end
+
+    %% Infrastructure Layer
+    subgraph "Infrastructure & Services"
+        LLM[LLM Providers<br/>OpenAI, Anthropic, Google<br/>Azure, Ollama, etc.]
+        TOOLS[External Tools<br/>Browser, Search, APIs]
+        MEMORY[Memory Systems<br/>Short-term, Long-term<br/>Role Zero Memory]
+        STORAGE[Document Stores<br/>Vector DBs, ChromaDB<br/>FAISS, Qdrant, etc.]
+        RAG[RAG System<br/>Retrieval-Augmented Generation<br/>Document search & retrieval]
+        EXP[Experience Pool<br/>Learning from past interactions<br/>Performance optimization]
+    end
+
+    %% Data Flow
+    CLI --> TEAM
+    API --> TEAM
+    WEB --> TEAM
+
+    TEAM --> ENV
+    TEAM --> CONTEXT
+    TEAM --> CONFIG
+
+    ENV --> TL
+    ENV --> PM
+    ENV --> ARCH
+    ENV --> ENG
+    ENV --> DA
+    ENV --> SWE
+    ENV --> QA
+
+    TL --> PRD
+    PM --> PRD
+    ARCH --> DESIGN
+    ENG --> CODE
+    SWE --> CODE
+    QA --> TEST
+    DA --> DOC
+    DA --> SEARCH
+
+    PRD --> ENV
+    DESIGN --> ENV
+    CODE --> ENV
+    TEST --> ENV
+    DOC --> ENV
+    SEARCH --> ENV
+
+    %% Infrastructure Connections
+    CODE --> LLM
+    PRD --> LLM
+    DESIGN --> LLM
+    DOC --> LLM
+    SEARCH --> LLM
+
+    SEARCH --> TOOLS
+    CODE --> TOOLS
+
+    ENV --> MEMORY
+    TL --> MEMORY
+    PM --> MEMORY
+    ARCH --> MEMORY
+    ENG --> MEMORY
+
+    RAG --> STORAGE
+    SEARCH --> RAG
+    DOC --> RAG
+
+    EXP --> MEMORY
+    EXP --> STORAGE
+
+    %% Styling
+    classDef core fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef roles fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    classDef actions fill:#e8f5e8,stroke:#1b5e20,stroke-width:2px
+    classDef infra fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    classDef entry fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+
+    class CLI,API,WEB entry
+    class TEAM,ENV,CONTEXT,CONFIG core
+    class TL,PM,ARCH,ENG,DA,SWE,QA roles
+    class PRD,DESIGN,CODE,TEST,DOC,SEARCH actions
+    class LLM,TOOLS,MEMORY,STORAGE,RAG,EXP infra
+
+    %% Key Relationships
+    TEAM -.->|"hires"|TL
+    TEAM -.->|"hires"|PM
+    TEAM -.->|"hires"|ARCH
+    TEAM -.->|"hires"|ENG
+    TEAM -.->|"hires"|DA
+
+    ENV -.->|"facilitates<br/>communication"|TL
+    ENV -.->|"facilitates<br/>communication"|PM
+    ENV -.->|"facilitates<br/>communication"|ARCH
+    ENV -.->|"facilitates<br/>communication"|ENG
+
+    TL -.->|"coordinates"|PM
+    TL -.->|"coordinates"|ARCH
+    TL -.->|"coordinates"|ENG
+    TL -.->|"coordinates"|DA
