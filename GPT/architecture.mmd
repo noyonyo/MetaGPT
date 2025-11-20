@@ -1,0 +1,33 @@
+%% MetaGPT Architecture & Technical Design
+%% This diagram highlights the major runtime subsystems and data flows.
+graph TD
+    U[User Requirement<br/>CLI Prompt] --> CLI[CLI / Typer Entry<br/>metagpt/software_company.py]
+    CLI --> Ctx[Context & Config Loader<br/>metagpt/context.py]
+    Ctx --> LLMRegistry[LLM Provider Registry<br/>metagpt/provider/*]
+    Ctx --> Team[Team Orchestrator<br/>metagpt/team.py]
+    Team --> Env[Environment / MGXEnv<br/>metagpt/environment/*]
+    Env -->|broadcast messages| Roles{{Role Agents<br/>metagpt/roles/*}}
+    subgraph "Core Roles"
+        TL[TeamLeader]
+        PM[ProductManager]
+        Arch[Architect]
+        Eng[Engineer2 / Engineer]
+        DA[DataAnalyst]
+    end
+    Roles --> TL
+    Roles --> PM
+    Roles --> Arch
+    Roles --> Eng
+    Roles --> DA
+    Roles --> Actions[SOP Actions<br/>metagpt/actions/*]
+    Actions --> Skills[Skill Manager & Tools<br/>management/skill_manager.py<br/>metagpt/tools/*]
+    Skills --> External[External APIs, IDEs,<br/>browsers, automation targets]
+    Actions --> Memory[Short/Long Term Memory<br/>metagpt/memory/*]
+    Memory --> DocStores[Vector Stores & Retrieval<br/>metagpt/document_store/*]
+    DocStores --> RAG[RAG Pipelines<br/>metagpt/rag/*]
+    RAG --> Actions
+    Roles --> Outputs[Generated Repo,<br/>Reports & Logs]
+    Env --> History[(Conversation History)]
+    History --> Memory
+    Outputs --> Workspace[workspace/* & examples/*]
+
